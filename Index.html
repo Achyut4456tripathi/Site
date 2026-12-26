@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr. Developer | Full Stack Developer</title>
+<meta name="claude:search" content="Animated portfolio website for Mr. Developer, a full stack developer. Visitors can see services and skills, send a project request and write a review through WhatsApp. Black design with orange, pink and gold gradients and mouse effects.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,sans-serif;background:#0b0708;color:#fff4ec;line-height:1.6;overflow-x:hidden}
+.w{max-width:1060px;margin:auto;padding:0 20px}section{padding:80px 0;position:relative}
+h2{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:30px;line-height:1.2}p{color:#c9b8b2}
+.g{background:linear-gradient(90deg,#ff7a18,#ff2e7e,#ffd166,#ff7a18);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+.b{display:inline-block;border:0;border-radius:50px;padding:14px 30px;font:700 1rem 'Space Grotesk',sans-serif;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#ff7a18,#ff2e7e);color:#fff;box-shadow:0 8px 30px #ff2e7e55;transition:transform .2s,box-shadow .2s}
+.b:hover{box-shadow:0 10px 45px #ff7a1899}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.c{background:#181012cc;border:1px solid #ffffff17;border-radius:22px;padding:26px}
+.tilt{transition:transform .15s,border-color .3s;background-image:radial-gradient(circle at var(--x,50%) var(--y,-60%),#ff7a1833,transparent 55%)}
+.tilt:hover{border-color:#ff7a18}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s,translate .7s,transform .7s}.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<style>#fx{position:fixed;inset:0;z-index:-1}#glow{position:fixed;width:420px;height:420px;border-radius:50%;left:0;top:0;pointer-events:none;background:radial-gradient(circle,#ff2e7e2b,transparent 65%);transform:translate(-999px,-999px);z-index:-1}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;border:2px solid #ffd166;border-radius:50%;pointer-events:none;z-index:99;opacity:0;transition:width .2s,height .2s,margin .2s;margin:-17px}
+#ring.big{width:58px;height:58px;margin:-29px;background:#ffd16622}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#ff7a18,#ff2e7e,#ffd166);z-index:98}
+nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:22px;padding-bottom:10px}nav a{color:#fff4ec;text-decoration:none;margin-right:16px;font-size:.92rem}nav a:hover{color:#ff7a18}</style>
+<canvas id="fx"></canvas><div id="glow"></div><div id="ring"></div><div id="bar"></div>
+<nav class="w"><strong style="font-size:1.3rem">Mr.<span class="g">Developer</span></strong><div><a href="#services">Services</a><a href="#skills">Skills</a><a href="#hire">Hire me</a><a href="#reviews">Reviews</a></div></nav>
+
+<style>.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:60px 0}h1{font-size:clamp(2.8rem,11vw,6.5rem);line-height:1.05;margin:10px 0}
+.type{font-size:clamp(1.1rem,4vw,1.8rem);min-height:1.7em;color:#ffd166}.type::after{content:'|';animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.in>*{animation:up .9s both}.in>:nth-child(2){animation-delay:.15s}.in>:nth-child(3){animation-delay:.3s}.in>:nth-child(4){animation-delay:.45s}.in>:nth-child(5){animation-delay:.6s}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);animation:float 7s ease-in-out infinite;pointer-events:none}@keyframes float{50%{transform:translateY(-34px) rotate(25deg)}}</style>
+<header class="hero" style="position:relative">
+<div class="orb" style="width:70px;height:70px;left:8%;top:18%;background:linear-gradient(135deg,#ff7a18,#ff2e7e)"></div>
+<div class="orb" style="width:36px;height:36px;right:12%;top:24%;background:#ffd166;animation-delay:-2s"></div>
+<div class="orb" style="width:100px;height:100px;right:7%;bottom:8%;border:3px solid #ff2e7e;animation-delay:-4s"></div>
+<div class="w in">
+<p>Hello, I'm</p><h1><span class="g">Mr. Developer</span></h1><div class="type" id="type">Full Stack Developer</div>
+<p style="max-width:600px;margin:16px auto 30px">Websites, web apps, mobile apps and databases, from the first idea to launch.</p>
+<div><a class="b mag" href="#hire">Start your project 🚀</a></div>
+</div></header>
+
+<style>.mq{overflow:hidden;background:linear-gradient(90deg,#ff7a18,#ff2e7e);transform:rotate(-2deg) scale(1.03);padding:14px 0;font-weight:700;white-space:nowrap}.mq div{display:inline-block;animation:slide 20s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}</style>
+<div class="mq"><div id="mq"></div></div>
+
+<section id="services"><div class="w"><h2 class="rv">What I <span class="g">build</span></h2><div class="grid">
+<div class="c tilt rv"><h3>🌐 Websites</h3><p>Business sites, portfolios and landing pages for every screen.</p></div>
+<div class="c tilt rv"><h3>🛒 Online stores</h3><p>Product pages, carts, payments and admin panels.</p></div>
+<div class="c tilt rv"><h3>⚙️ Web apps</h3><p>Dashboards, booking systems and management tools.</p></div>
+<div class="c tilt rv"><h3>📱 Mobile apps</h3><p>Simple, smooth apps for customers or teams.</p></div>
+<div class="c tilt rv"><h3>🐍 Python &amp; APIs</h3><p>Automation, integrations and backend services.</p></div>
+<div class="c tilt rv"><h3>🗄️ Databases &amp; IT</h3><p>Database design, hosting, networking and troubleshooting.</p></div>
+</div></div></section>
+
+<style>.chips{display:flex;flex-wrap:wrap;gap:12px}.chips span{padding:10px 20px;border:1px solid #ff7a1866;border-radius:40px;transition:.25s}.chips span:hover{background:linear-gradient(90deg,#ff7a18,#ff2e7e);transform:translateY(-6px) rotate(-3deg)}details{margin-bottom:12px}summary{cursor:pointer;font-weight:700}details p{margin-top:8px}</style>
+<section id="skills"><div class="w"><h2 class="rv">My <span class="g">toolbox</span></h2><div class="chips rv" id="chips"></div></div></section>
+
+<section><div class="w"><h2 class="rv">How it <span class="g">works</span></h2><div class="grid">
+<div class="c tilt rv"><h2 class="g">01</h2><h3>Discuss</h3><p>Tell me your idea and goals.</p></div>
+<div class="c tilt rv"><h2 class="g">02</h2><h3>Plan</h3><p>We agree on features, price and date.</p></div>
+<div class="c tilt rv"><h2 class="g">03</h2><h3>Build</h3><p>You see progress and give feedback.</p></div>
+<div class="c tilt rv"><h2 class="g">04</h2><h3>Launch</h3><p>I deliver and help you go live.</p></div>
+</div></div></section>
+
+<style>form{display:grid;gap:14px;max-width:660px}input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #ffffff22;background:#0f0a0b;color:#fff4ec;font:400 1rem 'Space Grotesk',sans-serif}input:focus,select:focus,textarea:focus{outline:0;border-color:#ff7a18;box-shadow:0 0 0 4px #ff7a1833}label{display:grid;gap:6px;font-size:.88rem;color:#c9b8b2}.out a{color:#ffd166}</style>
+<section id="hire"><div class="w"><h2 class="rv">What do you want to <span class="g">build?</span></h2>
+<form id="pf" class="c rv">
+<label>Your name<input id="pn" required></label>
+<label>Project type<select id="pt"><option>Website</option><option>Online store</option><option>Web app</option><option>Mobile app</option><option>Python / automation</option><option>Database / IT</option><option>Something else</option></select></label>
+<label>Budget (optional)<input id="pb"></label>
+<label>Describe what you need<textarea id="pd" rows="5" required></textarea></label>
+<button class="b mag">Send on WhatsApp 💬</button><div class="out" aria-live="polite"></div>
+</form></div></section>
+
+<section id="reviews"><div class="w"><h2 class="rv">Client <span class="g">reviews</span></h2>
+<div class="grid" id="list" style="margin-bottom:24px"></div>
+<form id="rf" class="c rv">
+<label>Your name<input id="rn" required></label>
+<label>Rating<select id="rr"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></label>
+<label>Your review<textarea id="rt" rows="4" required></textarea></label>
+<button class="b mag">Send review ⭐</button><div class="out" aria-live="polite"></div>
+</form></div></section>
+
+<section><div class="w"><h2 class="rv">Common <span class="g">questions</span></h2>
+<details class="c rv"><summary>How much does a project cost?</summary><p>It depends on the features. Send the details and we agree on a price before work starts.</p></details>
+<details class="c rv"><summary>How long does it take?</summary><p>We set a delivery date together after discussing the scope.</p></details>
+<details class="c rv"><summary>Can you fix an existing website?</summary><p>Yes, send the link and describe the problem.</p></details>
+</div></section>
+
+<footer class="w" style="text-align:center;padding-top:20px;padding-bottom:50px"><h2>Let's build something <span class="g">great</span></h2><a class="b mag" href="#hire">Contact me</a><p style="margin-top:26px">© 2026 Mr. Developer</p></footer>
+
+<script>
+// Put your WhatsApp number here: country code + 10 digits, e.g. "91XXXXXXXXXX"
+const WHATSAPP = "";
+// Add real reviews you receive (with permission): {name:"", stars:5, text:""}
+const REVIEWS = [];
+const $=i=>document.getElementById(i), all=s=>document.querySelectorAll(s);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
+const skills=['HTML','CSS','JavaScript','React','Node.js','Python','Django','Flask','MySQL','PostgreSQL','MongoDB','REST APIs','Java (basic)','Git','Networking'];
+skills.forEach(s=>{const e=document.createElement('span');e.textContent=s;$('chips').append(e)});
+$('mq').textContent=('WEBSITES ✦ APPS ✦ PYTHON ✦ DATABASES ✦ FULL STACK ✦ ').repeat(6);
+if(!REVIEWS.length){const p=document.createElement('p');p.textContent='Worked with me? Be the first to share a review.';$('list').append(p)}
+REVIEWS.forEach(r=>{const d=document.createElement('div');d.className='c';[['div','★'.repeat(r.stars)],['p',r.text],['strong',r.name]].forEach(([t,x])=>{const e=document.createElement(t);e.textContent=x;d.append(e)});$('list').append(d)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);if(e.target.classList.contains('tilt'))setTimeout(()=>e.target.classList.remove('rv','on'),800)}}),{threshold:.1});
+all('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>$('bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%');
+
+if(!calm){const words=['Full Stack Developer','Web App Builder','Python Programmer','App Developer'];let w=0,n=0,d=1;
+(function type(){const s=words[w];n+=d;$('type').textContent=s.slice(0,n);let t=d>0?80:40;if(n===s.length){d=-1;t=1500}else if(n===0){d=1;w=(w+1)%words.length}setTimeout(type,t)})()}
+
+const cv=$('fx'),x=cv.getContext('2d'),m={x:-999,y:-999};let dots=[],sparks=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;dots=Array.from({length:innerWidth<700?40:90},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,a:Math.random()-.5,b:Math.random()-.5}))}
+size();addEventListener('resize',size);
+function burst(px,py,n,f){for(let i=0;i<n;i++)sparks.push({x:px,y:py,a:(Math.random()-.5)*f,b:(Math.random()-.5)*f,l:1,h:Math.random()*55})}
+let rx=-99,ry=-99;
+addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;if(calm)return;burst(m.x,m.y,1,2);$('glow').style.transform=`translate(${m.x-210}px,${m.y-210}px)`;if(fine)$('ring').style.opacity=1});
+addEventListener('pointerdown',e=>{if(!calm)burst(e.clientX,e.clientY,30,9)});
+function draw(){x.clearRect(0,0,cv.width,cv.height);
+dots.forEach(p=>{p.x=(p.x+p.a*.6+cv.width)%cv.width;p.y=(p.y+p.b*.6+cv.height)%cv.height;x.fillStyle='#ff9a5c';x.fillRect(p.x,p.y,2,2);
+const k=Math.hypot(p.x-m.x,p.y-m.y);if(k<170){x.strokeStyle=`rgba(255,46,126,${1-k/170})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke()}});
+sparks=sparks.filter(s=>(s.l-=.025)>0);sparks.forEach(s=>{s.x+=s.a;s.y+=s.b;x.fillStyle=`hsla(${s.h},100%,62%,${s.l})`;x.beginPath();x.arc(s.x,s.y,3*s.l,0,7);x.fill()});
+rx+=(m.x-rx)*.18;ry+=(m.y-ry)*.18;$('ring').style.translate=`${rx}px ${ry}px`;
+if(!calm)requestAnimationFrame(draw)}
+draw();
+
+if(fine&&!calm){
+all('a,button,summary,.tilt').forEach(e=>{e.addEventListener('pointerenter',()=>$('ring').classList.add('big'));e.addEventListener('pointerleave',()=>$('ring').classList.remove('big'))});
+all('.tilt').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;c.style.setProperty('--x',a*100+'%');c.style.setProperty('--y',b*100+'%');c.style.transform=`perspective(700px) rotateY(${(a-.5)*14}deg) rotateX(${(.5-b)*14}deg)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
+all('.mag').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});c.addEventListener('pointerleave',()=>c.style.transform='')})}
+
+const v=i=>$(i).value.trim();
+function hook(id,make){const f=$(id);f.addEventListener('submit',e=>{e.preventDefault();
+const a=document.createElement('a');a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(make());a.target='_blank';a.rel='noopener';a.textContent='Open WhatsApp and press send';
+f.querySelector('.out').replaceChildren(a);a.click()})}
+hook('pf',()=>`Hi, I want to build a project.\nName: ${v('pn')}\nType: ${v('pt')}\nBudget: ${v('pb')||'Not decided'}\nDetails: ${v('pd')}`);
+hook('rf',()=>`Hi, here is my review.\nName: ${v('rn')}\nRating: ${v('rr')}/5\nReview: ${v('rt')}`);
+</script>
+</body>
+</html>
